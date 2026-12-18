@@ -4,10 +4,10 @@ Precise, enforceable rules for writing tests in this project. **Read this fully 
 
 ## Tooling
 
-| Layer | Tool | Lives in |
-| --- | --- | --- |
+| Layer            | Tool                               | Lives in                  |
+| ---------------- | ---------------------------------- | ------------------------- |
 | Unit + component | **Vitest + React Testing Library** | `tests/` (mirrors `src/`) |
-| End-to-end | **Playwright** | `e2e/` |
+| End-to-end       | **Playwright**                     | `e2e/`                    |
 
 - Config: `vitest.config.mts`, `vitest.setup.tsx`, `playwright.config.ts`.
 - Do **not** add Cypress, Jest, or `@playwright/experimental-ct` — the stack above is fixed.
@@ -28,8 +28,8 @@ Rules:
 - Shared test helpers live in **`tests/support/`** (e.g. `renderWithIntl`).
 - E2E specs live in **`e2e/`** as `*.spec.ts`, owned by Playwright.
 - **Import aliases inside tests** (never relative `../../`):
-  - `~/*` → `src/*` (the component under test, e.g. `~/components/ui/button`). `_local` components import as `~/app/[locale]/...`.
-  - `~test/*` → `tests/*` (helpers, e.g. `~test/support/test-utils`).
+    - `~/*` → `src/*` (the component under test, e.g. `~/components/ui/button`). `_local` components import as `~/app/[locale]/...`.
+    - `~test/*` → `tests/*` (helpers, e.g. `~test/support/test-utils`).
 
 ## What MUST have a test (governance)
 
@@ -48,11 +48,11 @@ Some files genuinely cannot be unit-tested — chiefly **async Server Components
 
 ### Where governance runs
 
-| Stage | Check | Severity |
-| --- | --- | --- |
-| **pre-commit** (`test:governance --staged` via husky) | new/modified component is paired with its test; a deleted/renamed component deletes/renames its test **in the same commit** | hard error (blocks commit) |
-| **pre-push** (husky) | full coverage (`test:coverage`) clears thresholds | hard error |
-| **CI** (`.github/workflows/ci.yml`) | governance + coverage + build + E2E | the real gate — husky is bypassable with `--no-verify`, CI is not |
+| Stage                                                 | Check                                                                                                                       | Severity                                                          |
+| ----------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------- |
+| **pre-commit** (`test:governance --staged` via husky) | new/modified component is paired with its test; a deleted/renamed component deletes/renames its test **in the same commit** | hard error (blocks commit)                                        |
+| **pre-push** (husky)                                  | full coverage (`test:coverage`) clears thresholds                                                                           | hard error                                                        |
+| **CI** (`.github/workflows/ci.yml`)                   | governance + coverage + build + E2E                                                                                         | the real gate — husky is bypassable with `--no-verify`, CI is not |
 
 ## Coverage thresholds
 
@@ -94,11 +94,12 @@ import ModeToggle from '~/components/molecules/mode-toggle';
 ### base-ui (coss/shadcn primitive) gotchas
 
 - **Overlays open on interaction.** Dropdown/Popover/Menu/Dialog(Sheet)/Tooltip content is portaled and absent until the trigger is activated. Pattern:
-  ```tsx
-  const user = userEvent.setup();
-  await user.click(screen.getByRole('button', { name: 'Open' }));
-  expect(await screen.findByText('Item')).toBeInTheDocument();
-  ```
+
+    ```tsx
+    const user = userEvent.setup();
+    await user.click(screen.getByRole('button', { name: 'Open' }));
+    expect(await screen.findByText('Item')).toBeInTheDocument();
+    ```
 - **Active/open/selected data-attributes render as an EMPTY string when true.** Assert presence, not value: `expect(el).toHaveAttribute('data-active')` — never `toHaveAttribute('data-active', 'true')`.
 - **Every primitive sets a `data-slot`.** Prefer asserting `data-slot`, accessible role, and text over class strings.
 - **Group parts need their group.** e.g. `DropdownMenuLabel` must sit inside `DropdownMenuGroup` or base-ui throws `MenuGroupContext is missing`.
@@ -124,23 +125,24 @@ import ModeToggle from '~/components/molecules/mode-toggle';
 - Use relative paths: `await page.goto('/')`. Default locale (`en-US`) serves on clean paths (`localePrefix: 'as-needed'`).
 - Use async/RSC-heavy flows here — anything that can't render in jsdom (see `@no-unit-test`).
 - Locators: prefer `getByRole`/`getByText`. Example:
-  ```ts
-  test('home shows welcome heading', async ({ page }) => {
-      await page.goto('/');
-      await expect(page.getByRole('heading', { level: 1, name: 'Welcome to the Next.js Starter' })).toBeVisible();
-  });
-  ```
+
+    ```ts
+    test('home shows welcome heading', async ({ page }) => {
+        await page.goto('/');
+        await expect(page.getByRole('heading', { level: 1, name: 'Welcome to the Next.js Starter' })).toBeVisible();
+    });
+    ```
 
 ## Commands
 
-| Command | Purpose |
-| --- | --- |
-| `bun run test` | Vitest watch mode |
-| `bun run test:run` | Run unit/component tests once |
-| `bun run test:coverage` | Run with coverage thresholds (pre-push + CI) |
+| Command                   | Purpose                                       |
+| ------------------------- | --------------------------------------------- |
+| `bun run test`            | Vitest watch mode                             |
+| `bun run test:run`        | Run unit/component tests once                 |
+| `bun run test:coverage`   | Run with coverage thresholds (pre-push + CI)  |
 | `bun run test:governance` | Full sweep: every component has a mirror test |
-| `bun run test:e2e` | Run Playwright E2E |
-| `bun run test:e2e:ui` | Playwright UI mode |
+| `bun run test:e2e`        | Run Playwright E2E                            |
+| `bun run test:e2e:ui`     | Playwright UI mode                            |
 
 ## Template — component test
 

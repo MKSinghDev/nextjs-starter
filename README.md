@@ -39,25 +39,25 @@ Open [http://localhost:3000](http://localhost:3000) in your browser.
 
 ## Scripts
 
-| Script           | Description                                                      |
-| ---------------- | ---------------------------------------------------------------- |
-| `dev`            | Compile i18n YAML once, then run watcher + Next dev in parallel  |
-| `build`          | Compile i18n YAML, then build for production                     |
-| `start`          | Start the production server                                      |
-| `gen:i18n`       | Compile `messages/**/*.yaml` → sibling `.json` (source of truth) |
-| `gen:i18n:watch` | Same as `gen:i18n` plus chokidar watcher for live regen          |
-| `lint`           | Lint with Biome                                                  |
-| `lint:fix`       | Lint and auto-fix with Biome                                     |
-| `format`         | Format code with Biome                                           |
-| `check-types`    | Compile i18n YAML, then type-check with TypeScript               |
-| `check-format`   | Check formatting without writing                                 |
-| `check-lint`     | Lint without writing                                             |
-| `test`           | Run unit/component tests (Vitest) in watch mode                  |
-| `test:run`       | Run unit/component tests once                                    |
-| `test:coverage`  | Run unit/component tests with coverage thresholds                |
-| `test:governance`| Assert every authored component has a mirror test in `tests/`    |
-| `test:e2e`       | Run Playwright end-to-end tests                                  |
-| `test-all`       | Run format, lint, type-check, governance, coverage, and build    |
+| Script            | Description                                                      |
+| ----------------- | ---------------------------------------------------------------- |
+| `dev`             | Compile i18n YAML once, then run watcher + Next dev in parallel  |
+| `build`           | Compile i18n YAML, then build for production                     |
+| `start`           | Start the production server                                      |
+| `gen:i18n`        | Compile `messages/**/*.yaml` → sibling `.json` (source of truth) |
+| `gen:i18n:watch`  | Same as `gen:i18n` plus chokidar watcher for live regen          |
+| `lint`            | Lint with Biome                                                  |
+| `lint:fix`        | Lint and auto-fix with Biome                                     |
+| `format`          | Format code with Biome                                           |
+| `check-types`     | Compile i18n YAML, then type-check with TypeScript               |
+| `check-format`    | Check formatting without writing                                 |
+| `check-lint`      | Lint without writing                                             |
+| `test`            | Run unit/component tests (Vitest) in watch mode                  |
+| `test:run`        | Run unit/component tests once                                    |
+| `test:coverage`   | Run unit/component tests with coverage thresholds                |
+| `test:governance` | Assert every authored component has a mirror test in `tests/`    |
+| `test:e2e`        | Run Playwright end-to-end tests                                  |
+| `test-all`        | Run format, lint, type-check, governance, coverage, and build    |
 
 ## Project Structure
 

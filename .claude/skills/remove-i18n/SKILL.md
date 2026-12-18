@@ -1,4 +1,5 @@
 ---
+
 name: remove-i18n
 description: Remove next-intl i18n from this template and revert routing to a single locale (English, no URL prefix). Use when user wants to strip i18n, disable localization, remove the [locale] segment, drop multi-language support, or simplify the template back to its pre-i18n shape. Triggers on phrases like "remove i18n", "disable i18n", "drop localization", "get rid of locale", "I don't need translations", "single language only".
 ---
@@ -28,9 +29,11 @@ If the user's intent is ambiguous, ask via `AskUserQuestion` before destroying f
 1. `git status` is clean (or user has explicitly confirmed uncommitted work is OK to lose). If dirty, stop and ask.
 2. `locales/`, `src/i18n/`, `src/proxy.ts`, `src/global.d.ts` exist — confirms template is in the post-i18n state (`messages/` may or may not exist; it's a generated dir). If all absent, report "i18n not present" and exit.
 3. User-authored code depending on i18n imports (`next-intl`, `~/i18n/...`, `useTranslations`, `getTranslations`, `~/i18n/navigation`) exists only inside files this skill already rewrites. Grep the codebase:
+
     ```
     Grep pattern="next-intl|~/i18n/|useTranslations|getTranslations" glob="src/**/*.{ts,tsx}"
     ```
+
     If hits exist outside `src/i18n/`, `src/proxy.ts`, `src/global.d.ts`, `src/app/[locale]/**`, report the paths to the user and ask whether to (a) delete those lines or (b) abort. Do not silently strip user code.
 
 ## Removal steps — execute in this order
@@ -107,6 +110,7 @@ export default nextConfig;
 ### 6. Revert `package.json`
 
 - Scripts to restore:
+
     ```json
     "dev": "next dev",
     "build": "next build",

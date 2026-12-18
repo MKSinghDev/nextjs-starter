@@ -84,14 +84,8 @@ When a section is simple (no interactive sub-parts), keep it as a **flat file** 
 
 ## Lint & Format Tooling
 
-- **Biome** is the source of truth for JS, TS, JSX, TSX, JSON, JSONC, and CSS — linting, formatting, and import organization. Configured in `biome.json`
-- **Prettier** is scoped to **YAML only** (`*.yaml` / `*.yml` at any depth). It exists because Biome 2.4 doesn't format YAML yet
-- **Don't widen Prettier's scope.** Three layers keep it YAML-only:
-    1. `.prettierignore` ignore-all + YAML allowlist
-    2. Script globs always pass `**/*.{yaml,yml}` — never `prettier --write .`
-    3. lint-staged matches only `*.{yaml,yml}` for Prettier
-- If a tool overlap appears (both touching the same file), resolve in favor of Biome and remove from Prettier scope
-- When Biome ships YAML support, drop Prettier entirely
+- **Biome** is the single source of truth for JS, TS, JSX, TSX, JSON, JSONC, CSS, YAML, and Markdown — linting, formatting, and import organization. Configured in `biome.json`
+- Prettier was dropped once Biome shipped YAML formatting (2.6). Do not reintroduce a second formatter — if Biome lacks support for a file type, exclude it in `biome.json` rather than adding another tool
 
 ## TypeScript
 
