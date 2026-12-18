@@ -32,6 +32,7 @@ describe('LocaleSwitcher', () => {
             back: vi.fn(),
             forward: vi.fn(),
             refresh: vi.fn(),
+            bfcacheId: 'test-bfcache-id',
         } as ReturnType<typeof useRouter>);
 
         const user = userEvent.setup();
